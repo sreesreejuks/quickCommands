@@ -34,3 +34,11 @@ nothing to build, test, or lint.
   commands to an already-split technology, append to the matching category
   file (or create a new one + link it from the index) instead of recreating
   a single `commands.md`.
+
+## Mandatory GitHub workflow
+
+- Never commit or push directly to `main` or `master`.
+- Always create a separate feature, fix, or documentation branch before making changes.
+- Commit changes to that branch and open a pull request targeting the appropriate base branch.
+- Wait for the repository owner's explicit approval before merging; do not auto-merge.
+- Every copy-ready command must have a one-line description immediately above its own fenced code block.
