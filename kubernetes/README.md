@@ -10,3 +10,10 @@ Use this folder when you need to inspect the cluster, debug workloads, check log
 - [networking.md](networking.md) — services and ingress
 - [argocd.md](argocd.md) — ArgoCD repo-server debugging and CLI usage
 - [storage.md](storage.md) — secrets, persistent volumes, and persistent volume claims
+
+## kubectl quick reference
+
+- [kubectl-commands.md](kubectl-commands.md) — syntax and individually copyable commands
+- [kubectl-types.md](kubectl-types.md) — resource types and aliases
+- [kubectl-names.md](kubectl-names.md) — example resource names and discovery
+- [kubectl-flags.md](kubectl-flags.md) — common flags grouped by purpose
