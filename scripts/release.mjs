@@ -204,7 +204,7 @@ export function publishRelease({ api = githubApi, repo, sha, previousVersion, fi
   return { version, url: release.html_url };
 }
 
-function master() {
+function main() {
   if (process.env.GITHUB_ACTIONS !== 'true' || process.env.GITHUB_REF !== 'refs/heads/master') {
     throw new Error('Release commands are only allowed in GitHub Actions on master');
   }
