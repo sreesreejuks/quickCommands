@@ -22,3 +22,11 @@ test('unchanged version does not publish',()=>{
 test('unreviewed version change rejected',()=>{
   assert.throws(()=>publishRelease({repo:'owner/repo',sha:'a'.repeat(40),previousVersion:'1.0.0',files:{VERSION:'1.0.1'},api:()=>[]}),/eligible merged/);
 });
+
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+test('CLI entry point enforces Actions context', () => {
+  const result = spawnSync(process.execPath, [fileURLToPath(new URL('./release.mjs', import.meta.url)), 'publish'], {encoding:'utf8', env:{...process.env, GITHUB_ACTIONS:'false'}});
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Release commands are only allowed in GitHub Actions on master/);
+});
